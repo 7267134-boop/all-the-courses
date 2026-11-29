@@ -15,7 +15,9 @@ const COURSE_ROUTES = {
   "infi-2": "https://infi2-9rg.pages.dev",
   "infi2": "https://infi2-9rg.pages.dev",
   "linear-1": "https://linear1.pages.dev",
-  "linear1": "https://linear1.pages.dev"
+  "linear1": "https://linear1.pages.dev",
+  "linear-2": "https://linear2.pages.dev",
+  "linear2": "https://linear2.pages.dev"
 };
 
 export default {
