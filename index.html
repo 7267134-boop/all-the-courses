@@ -517,6 +517,20 @@
         .animate-modal-pop {
             animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+        @keyframes softPulseGlow {
+            0%, 100% { box-shadow: 0 10px 28px rgba(2, 132, 199, 0.32); }
+            50% { box-shadow: 0 14px 36px rgba(79, 70, 229, 0.45); }
+        }
+        .btn-chrome-glow {
+            animation: softPulseGlow 2.8s ease-in-out infinite;
+        }
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .animate-subtle-float {
+            animation: subtleFloat 3s ease-in-out infinite;
+        }
 
         /* Hide horizontal scrollbar in filters bar */
         .no-scrollbar::-webkit-scrollbar {
@@ -1205,6 +1219,127 @@
     </footer>
 
     <!-- ============================================================= -->
+    <!-- חלונית מודאל קופצת בכניסה: הכרזה על תוסף Chrome לאו"פ -->
+    <!-- ============================================================= -->
+    <div id="modal-chrome-extension"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="ext-modal-title"
+         class="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-md">
+        <article class="relative w-full max-w-xl max-h-[92vh] bg-white/95 backdrop-blur-2xl border border-white/80 rounded-3xl shadow-[0_24px_70px_rgba(15,23,42,0.35)] overflow-hidden flex flex-col animate-modal-pop text-right">
+            <!-- פס צבע עליון דקורטיבי -->
+            <div class="h-1.5 w-full bg-gradient-to-l from-sky-500 via-blue-600 to-indigo-600 shrink-0"></div>
+
+            <!-- כפתור סגירה עליון -->
+            <button type="button"
+                    onclick="closeModal('modal-chrome-extension')"
+                    aria-label="סגירת ההודעה"
+                    title="סגירה"
+                    class="absolute top-4 left-4 z-20 w-8 h-8 rounded-full bg-slate-100/90 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-all hover:scale-105 cursor-pointer shadow-sm">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+
+            <!-- תוכן החלונית -->
+            <div class="p-5 sm:p-7 overflow-y-auto space-y-4">
+                <!-- תגית וכותרת -->
+                <div class="flex flex-col items-center text-center pt-1">
+                    <div class="relative mb-3 animate-subtle-float">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-sky-500/30 border border-white/40">
+                            <i class="fa-brands fa-chrome text-3xl sm:text-[34px]"></i>
+                        </div>
+                        <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-amber-400 text-slate-900 border-2 border-white flex items-center justify-center text-[11px] font-black shadow-sm">
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                    </div>
+
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-[11px] font-extrabold tracking-wide mb-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        חדש! תוסף Chrome למחשב
+                    </span>
+
+                    <h3 id="ext-modal-title" class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">
+                        ניהול קורסים ועזר לאו״פ 🚀
+                    </h3>
+                </div>
+
+                <!-- גוף ההודעה -->
+                <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                    <p class="text-center font-bold text-slate-800 text-sm sm:text-base">
+                        היי חברים! 👋
+                    </p>
+                    <p>
+                        לאחרונה פיתחתי, בנוסף לאתרים, גם <strong>תוסף יעיל ושימושי לגוגל כרום למחשב</strong> 💻✨
+                        מטרת התוסף היא להקל על השליטה והגישה לקורסים, ולתזכר אתכם בנוגע לכל מה שחשוב במהלך הסמסטר:
+                    </p>
+
+                    <!-- גריד יתרונות קצר -->
+                    <div class="grid grid-cols-2 gap-2 pt-0.5">
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-sky-50/80 border border-sky-100 text-slate-800 font-bold text-xs">
+                            <span class="text-base leading-none">📝</span>
+                            <span>מטלות והגשות</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-50/80 border border-indigo-100 text-slate-800 font-bold text-xs">
+                            <span class="text-base leading-none">📅</span>
+                            <span>אירועים קרובים</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50/80 border border-emerald-100 text-slate-800 font-bold text-xs">
+                            <span class="text-base leading-none">🎓</span>
+                            <span>הרשמה לבחינות</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50/80 border border-amber-100 text-slate-800 font-bold text-xs">
+                            <span class="text-base leading-none">📊</span>
+                            <span>מעקב אחר ציונים</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        אני בטוח שהתוסף יעזור מאוד לכולם כאן! 💪😊
+                        אשמח ממש שתורידו, ובעיקר <strong>תעדכנו אותי אם מצאתם באגים, טעויות</strong> או כל דבר שלדעתכם אפשר להוסיף, לשפר ולתקן 🛠️💬
+                    </p>
+                    <p class="text-slate-600 text-[11px] sm:text-xs">
+                        הגרסה עברה כבר כמה וכמה בדיקות, אבל עדיין — כל עין נוספת תעזור לי המון! 🙏
+                    </p>
+                </div>
+
+                <!-- כפתורי פעולה -->
+                <div class="flex flex-col gap-2.5 pt-1">
+                    <a href="https://chromewebstore.google.com/detail/%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%A7%D7%95%D7%A8%D7%A1%D7%99%D7%9D-%D7%95%D7%A2%D7%96%D7%A8-%D7%9C%D7%90%D7%95%D7%B4%D7%A4-%E2%80%94/pfjboiondopdfnebbocbhbfgalkhhmff?utm_source=item-share-cb"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-chrome-glow w-full py-3 px-5 rounded-2xl bg-gradient-to-l from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-600 hover:via-blue-700 hover:to-indigo-700 text-white font-black text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-[0.99]">
+                        <i class="fa-brands fa-chrome text-lg"></i>
+                        <span>להורדת התוסף בחנות Chrome</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-90"></i>
+                    </a>
+
+                    <div class="flex items-center justify-center gap-2 flex-wrap">
+                        <a href="https://wa.me/972586736525"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 text-emerald-800 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-sm text-emerald-600"></i>
+                            <span>דיווח על באג / הצעה</span>
+                        </a>
+                        <button type="button"
+                                onclick="closeModal('modal-chrome-extension')"
+                                class="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200/80 text-slate-700 font-bold text-xs transition-colors cursor-pointer">
+                            המשך לאתר הקורסים
+                        </button>
+                    </div>
+                </div>
+
+                <!-- תיבת הדגשה תחתונה לדירוג והמשך -->
+                <div class="rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300/90 px-4 py-3 text-center shadow-sm">
+                    <div class="text-base tracking-widest mb-1" aria-hidden="true">⭐⭐⭐⭐⭐</div>
+                    <p class="text-xs sm:text-sm font-black text-amber-950 leading-snug">
+                        לאחר ההתקנה, אשמח ממש שתדרגו ותקפידו לכתוב ולעדכן בהמשך! 🌟
+                    </p>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- ============================================================= -->
     <!-- חלונית מודאל: שאלות נפוצות — שאלות נפתחות (Accordion) -->
     <!-- ============================================================= -->
     <div id="modal-faq" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-6 bg-slate-900/40 backdrop-blur-md"
@@ -1444,6 +1579,7 @@
             if (m) {
                 m.classList.remove('hidden');
                 m.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
             }
         }
 
@@ -1453,10 +1589,20 @@
                 m.classList.add('hidden');
                 m.classList.remove('flex');
             }
+            const faqOpen = !document.getElementById('modal-faq')?.classList.contains('hidden');
+            const extOpen = !document.getElementById('modal-chrome-extension')?.classList.contains('hidden');
+            if (!faqOpen && !extOpen) {
+                document.body.classList.remove('overflow-hidden');
+            }
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            openModal('modal-chrome-extension');
+        });
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                closeModal('modal-chrome-extension');
                 closeModal('modal-faq');
             }
         });
